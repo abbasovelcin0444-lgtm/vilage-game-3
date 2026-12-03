@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kend-heyati-3d
+    runtime: static
+    buildCommand: echo no build
+    staticPublishPath: .

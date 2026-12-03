@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kənd Həyatı 3D</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c"></canvas>
+<div id="msg">Yüklənir…</div>
+<script>
+(function(){var m=document.getElementById('msg');
+function show(t){m.style.display='block';m.textContent=t}
+if(location.protocol==='file:')show('Faylı birbaşa açmaq olmaz. Qovluqda "python3 -m http.server 8080" işlət, sonra http://localhost:8080 aç.');
+addEventListener('error',function(e){var t=e.target;
+if(t&&(t.src||t.href))show('Fayl yüklənmədi: '+(t.src||t.href).split('/').pop()+' — internet (Three.js CDN) və ya serveri yoxla.');
+else show('Xəta: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')')},true);
+addEventListener('unhandledrejection',function(e){show('Xəta: '+(e.reason&&e.reason.message||e.reason))});
+})();
+</script>
+<div id="hud"><b id="spd"></b><span id="hint"></span></div>
+<div id="stickZone"><div id="knob"></div></div>
+<div id="btns"><button id="bCam">🎥</button><button id="bUse">E</button><button id="bJump">⤒</button></div>
+<script type="module" src="main.js"></script>
+</body></html>
